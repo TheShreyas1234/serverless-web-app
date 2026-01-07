@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Serverless Web App</title>
+</head>
+<body>
+  <h2>User Form</h2>
+  <input type="text" id="name" placeholder="Name"><br><br>
+  <input type="email" id="email" placeholder="Email"><br><br>
+  <button onclick="submitData()">Submit</button>
+
+  <script>
+    function submitData() {
+      fetch("https://jw6k8h8mlb.execute-api.us-east-1.amazonaws.com/prod/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("name").value,
+          email: document.getElementById("email").value
+        })
+      })
+      .then(res => res.text())
+      .then(data => alert(data));
+    }
+  </script>
+</body>
+</html>
